@@ -1,0 +1,1 @@
+{"hosting":{"public":"dist","ignore":["firebase.json","**/.*","**/node_modules/**"],"headers":[{"source":"firebase-config.json","headers":[{"key":"Cache-Control","value":"no-store"}]},{"source":"index.html","headers":[{"key":"Cache-Control","value":"no-cache"}]}]},"firestore":{"rules":"firestore.rules"}}
