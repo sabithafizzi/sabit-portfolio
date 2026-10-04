@@ -1,0 +1,7 @@
+// Change this single value to replace the APK.
+const APK_DOWNLOAD_URL = '/downloads/cashout-calculator.apk';
+const $=id=>document.getElementById(id);
+for(const a of document.querySelectorAll('.apk')){if(APK_DOWNLOAD_URL){a.href=APK_DOWNLOAD_URL;a.setAttribute('download','cashout-calculator.apk');}else{a.textContent='শীঘ্রই আসছে';a.setAttribute('aria-disabled','true');a.removeAttribute('href');}}
+$('download-note').textContent=APK_DOWNLOAD_URL?'Android APK · ৪.৬ MB · ডাউনলোড করে ইনস্টল করুন।':'শীঘ্রই আসছে';
+function theme(dark){document.documentElement.dataset.theme=dark?'dark':'light';$('theme-toggle').textContent=dark?'☀ দিন':'☾ রাত';$('theme-toggle').setAttribute('aria-label',dark?'দিনের মোড চালু করুন':'রাতের মোড চালু করুন');}let dark=matchMedia('(prefers-color-scheme: dark)').matches;try{const saved=localStorage.getItem('cashout-theme');if(saved)dark=saved==='dark';}catch{}theme(dark);$('theme-toggle').onclick=()=>{dark=!dark;theme(dark);try{localStorage.setItem('cashout-theme',dark?'dark':'light');}catch{}};
+const modal=$('app-demo');document.querySelectorAll('.demo-open').forEach(b=>b.addEventListener('click',()=>{modal.showModal();document.body.classList.add('modal-open');}));$('demo-close').onclick=()=>modal.close();modal.addEventListener('close',()=>document.body.classList.remove('modal-open'));modal.addEventListener('click',e=>{if(e.target===modal){const r=modal.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)modal.close();}});

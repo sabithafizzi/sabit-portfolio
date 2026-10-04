@@ -1,0 +1,7 @@
+{
+  "name": "sabit-portfolio",
+  "main": "dist/server/index.js",
+  "compatibility_date": "2026-10-01",
+  "assets": {"directory": "dist/client", "binding": "ASSETS", "run_worker_first": ["/api/*"]},
+  "d1_databases": [{"binding": "DB", "database_name": "sabit-portfolio-db", "database_id": "REPLACE_WITH_YOUR_D1_DATABASE_ID", "migrations_dir": "drizzle"}]
+}

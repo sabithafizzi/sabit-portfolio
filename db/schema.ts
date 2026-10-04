@@ -1,0 +1,3 @@
+import { sqliteTable, text, integer, primaryKey, index } from 'drizzle-orm/sqlite-core';
+export const downloads=sqliteTable('app_download_events',{id:text('id').primaryKey(),app:text('app').notNull(),createdAt:integer('created_at').notNull()},t=>[index('downloads_app_idx').on(t.app)]);
+export const ratings=sqliteTable('app_ratings',{app:text('app').notNull(),visitor:text('visitor').notNull(),stars:integer('stars').notNull(),updatedAt:integer('updated_at').notNull(),name:text('name').notNull().default(''),email:text('email').notNull().default(''),comment:text('comment').notNull().default('')},t=>[primaryKey({columns:[t.app,t.visitor]})]);
