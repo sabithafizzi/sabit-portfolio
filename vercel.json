@@ -1,5 +1,11 @@
 {
   "buildCommand": "npm run build",
   "outputDirectory": "dist/client",
-  "framework": null
+  "framework": null,
+  "rewrites": [
+    {
+      "source": "/api/apps/:path*",
+      "destination": "https://sabit-portfolio-api.sabithafizzi1.workers.dev/api/apps/:path*"
+    }
+  ]
 }
